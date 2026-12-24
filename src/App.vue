@@ -1,41 +1,16 @@
 <script setup>
-import { onMounted, ref } from "vue";
-import axios from "axios";
-
-import ProductList from "./components/ProductList.vue";
-
-const items = ref([]);
-
-const fetchItems = async () => {
-  try {
-    const { data } = await axios.get(
-      "http://localhost:4500/items"
-    );
-
-    items.value = data.map((obj) => ({
-      ...obj,
-      isFavorite: false,
-      isAdded: false,
-    }));
-  } catch (e) {
-    console.log(e);
-  }
-};
-
-onMounted(async () => {
-  await fetchItems();
-});
+import VCatalog from './components/VCatalog.vue';
 </script>
 
 <template>
   <body class="flex flex-col justify-between h-dvh">
     <div class="mx-auto w-[1440px] mb-25">
-      <nav class="py3 border-b border-b-slate-200">
+      <nav class="py-3 border-b border-b-slate-200">
         <div class="flex items-center justify-between">
           
           <div class="flex items-center gap-3">
             <img src="/logo.svg" alt="">
-            <p class="text sm">
+            <p class="text-sm">
               Лучшие цены <br/>
               В интернет-магазинах
             </p>
@@ -71,13 +46,8 @@ onMounted(async () => {
           </ul>
         </div>
       </nav>
-      <!-- ## каталог --> 
-      <main class="pt-10">                                  <!-- ## pt - верхний отступ 1 = 4px -->
-        <h1 class="text-[40px] font-bold mb-5">Каталог</h1> <!-- mb - нижний внешний отступ -->  
-          <product-list :items="items"></product-list>
 
-
-      </main>
+      <v-catalog />
     </div>
 
       <footer class="p-6 bg-slate-100">
