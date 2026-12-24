@@ -84,7 +84,8 @@ const filteredProducts = computed(() => {
                 <search-input
                 v-model="searchQuery"
                 placeholder="Поиск по названию"
-                />
+                /> 
+                
                 <sort-select
                 v-model="sortBy"
                 :options="sortOptions" />
