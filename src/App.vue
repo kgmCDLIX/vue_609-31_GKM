@@ -1,5 +1,5 @@
 <script setup>
-import VCatalog from './components/VCatalog.vue';
+import CatalogView from './views/CatalogView.vue';
 </script>
 
 <template>
@@ -15,47 +15,46 @@ import VCatalog from './components/VCatalog.vue';
               В интернет-магазинах
             </p>
           </div>
-          
-          <!-- навигация -->
           <ul class="flex gap-10">
             <li>
-              <a href="" class="flex gap-3 items-center">
+              <RouterLink :to="{ name: 'cart'}" 
+              class="flex gap-3 items-center">
                 <span class="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition">
                   <img src="/cart-icon.svg" alt="">
                 </span>
                 Корзина
-              </a>
+              </RouterLink>
             </li>
             <li>
-              <a href="" class="flex gap-3 items-center">
+              <RouterLink :to="{ name: 'favorites'}"
+               class="flex gap-3 items-center">
                 <span class="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition">
                   <img src="/like-outline.svg" alt="">
                 </span>
                 Избранное
-              </a>
+              </RouterLink>
             </li>
               <li>
-              <a href="" class="flex gap-3 items-center">
+              <RouterLink :to="{ name: 'catalog'}"
+              class="flex gap-3 items-center">
                 <span class="p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition">
                   <img src="/orders-icon.svg" alt="" />
                 </span>
                 Заказы
-              </a>
+              </RouterLink>
             </li>
-
           </ul>
         </div>
       </nav>
-
-      <v-catalog />
+    <RouterView />
     </div>
-
-      <footer class="p-6 bg-slate-100">
-        <div class="text-center text-slate-500">
-          Copyright C. 2023 Behoof, Inc. Все права защищены.
-        </div>
-      </footer>
-    
+    <footer class="p-6 bg-slate-100">
+      <div class="text-center text-slate-500">
+        Copyright C. 2023 Behoof, Inc. Все права защищены.
+      </div>
+    </footer>     
   </body>
 </template>
+
+<style scoped></style>
 
